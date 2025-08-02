@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binômage École - Système de Jumelage Étudiant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Binômage École</h1>
+            <p>Système de jumelage aléatoire entre étudiants</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="inscription">Inscription</button>
+            <button class="tab-btn" data-tab="etudiants">Étudiants</button>
+            <button class="tab-btn" data-tab="binomage">Binômage</button>
+            <button class="tab-btn" data-tab="historique">Historique</button>
+        </nav>
+
+        <!-- Section Inscription -->
+        <section id="inscription" class="tab-content active">
+            <div class="form-container">
+                <h2>Inscription Étudiant</h2>
+                <form id="inscriptionForm">
+                    <div class="form-group">
+                        <label for="nom">Nom :</label>
+                        <input type="text" id="nom" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prenom">Prénom :</label>
+                        <input type="text" id="prenom" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="niveau">Niveau d'étude :</label>
+                        <select id="niveau" required>
+                            <option value="">Sélectionner un niveau</option>
+                            <option value="L1">Licence 1</option>
+                            <option value="L2">Licence 2</option>
+                            <option value="L3">Licence 3</option>
+                            <option value="M1">Master 1</option>
+                            <option value="M2">Master 2</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="photo">Photo :</label>
+                        <input type="file" id="photo" accept="image/*" required>
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">S'inscrire</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section Liste des Étudiants -->
+        <section id="etudiants" class="tab-content">
+            <h2>Étudiants Inscrits</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalEtudiants">0</span>
+                    <span class="stat-label">Total Étudiants</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="etudiantsDisponibles">0</span>
+                    <span class="stat-label">Disponibles</span>
+                </div>
+            </div>
+            <div id="listeEtudiants" class="etudiants-grid"></div>
+        </section>
+
+        <!-- Section Binômage -->
+        <section id="binomage" class="tab-content">
+            <h2>Générateur de Binômage</h2>
+            <div class="binomage-container">
+                <div class="binomage-info">
+                    <p>Étudiants disponibles pour le binômage : <span id="disponiblesPourBinomage">0</span></p>
+                    <p class="constraint-info">⚠️ Les étudiants de même niveau ne peuvent pas être jumelés</p>
+                </div>
+                
+                <button id="lancerBinomage" class="btn btn-success btn-large">
+                    🎲 Lancer le Binômage
+                </button>
+                
+                <div id="compteur" class="compteur hidden">
+                    <div class="compteur-circle">
+                        <span id="compteurTexte">3</span>
+                    </div>
+                </div>
+                
+                <div id="resultatBinomage" class="resultat-binomage hidden">
+                    <h3>🎉 Nouveau Binôme Formé !</h3>
+                    <div class="binome-display">
+                        <div class="etudiant-card" id="etudiant1"></div>
+                        <div class="vs-separator">❤️</div>
+                        <div class="etudiant-card" id="etudiant2"></div>
+                    </div>
+                    <button id="nouveauBinomage" class="btn btn-secondary">Nouveau Binômage</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Historique -->
+        <section id="historique" class="tab-content">
+            <h2>Historique des Binômages</h2>
+            <div class="historique-actions">
+                <button id="resetHistorique" class="btn btn-danger">Réinitialiser l'historique</button>
+            </div>
+            <div id="listeHistorique" class="historique-list"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!-- From Uiverse.io by Nawsome --> 
+<div class="boxes">
+    <div class="box">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="box">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="box">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="box">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</div>
